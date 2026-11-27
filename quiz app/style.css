@@ -80,3 +80,46 @@ body {
 .incorrect {
     background: #ff9393;
 }
+
+@media (max-width: 768px) {
+    .app {
+        margin-top: 8vh;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app {
+        width: 92%;
+        margin-top: 5vh;
+        padding: 20px;
+    }
+
+    .app h1 {
+        font-size: 22px;
+        padding-bottom: 20px;
+    }
+
+    .quiz {
+        padding: 16px 0;
+    }
+
+    .quiz h2 {
+        font-size: 17px;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 360px) {
+    .app {
+        width: 94%;
+        padding: 16px;
+    }
+
+    .app h1 {
+        font-size: 20px;
+    }
+}
