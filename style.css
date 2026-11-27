@@ -1,0 +1,323 @@
+
+/* NEW: colours are stored in variables so dark mode only has to change them in one place */
+:root {
+    --page-bg: #001e4d;
+    --card-bg: #fff;
+    --text: #222;
+    --heading: #001e4d;
+    --border: #222;
+    --muted: #5a6478;
+    --hover-bg: #222;
+    --hover-text: #fff;
+    --correct-bg: #9aeabc;
+    --incorrect-bg: #ff9393;
+    --track: #e3e7ef;
+    --primary: #001e4d;
+    --primary-text: #fff;
+}
+
+/* NEW: dark mode values, switched on by script.js via data-theme="dark" */
+:root[data-theme="dark"] {
+    --page-bg: #000b1f;
+    --card-bg: #101d36;
+    --text: #e8ecf5;
+    --heading: #ffffff;
+    --border: #8a96b0;
+    --muted: #9aa5bd;
+    --hover-bg: #e8ecf5;
+    --hover-text: #101d36;
+    --correct-bg: #1f7a4a;
+    --incorrect-bg: #a63a3a;
+    --track: #24324f;
+    --primary: #4d8dff;
+    --primary-text: #001230;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+.app {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 600px;
+    margin: 100px auto 40px;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* NEW: header row so the theme button sits next to the title */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 30px;
+}
+
+.app h1 {
+    font-size: 25px;
+    color: var(--heading);
+    font-weight: 600;
+}
+
+.icon-btn {
+    background: transparent;
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.screen-title {
+    font-size: 18px;
+    color: var(--heading);
+    font-weight: 600;
+    margin-top: 20px;
+}
+
+#start-screen,
+#result-screen {
+    padding-top: 10px;
+}
+
+/* NEW: status row: question count, score, timer */
+.status {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+#timer {
+    font-variant-numeric: tabular-nums;
+}
+
+#timer.low {
+    color: #d12b2b;
+    font-weight: 600;
+}
+
+/* NEW: progress bar */
+.progress {
+    height: 6px;
+    background: var(--track);
+    border-radius: 3px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.4s;
+}
+
+.quiz {
+    padding: 20px 0;
+}
+
+.quiz h2 {
+    font-size: 18px;
+    color: var(--heading);
+    font-weight: 600;
+}
+
+.btn {
+    background: var(--card-bg);
+    color: var(--text);
+    font-weight: 500;
+    width: 100%;
+    border: 1px solid var(--border);
+    padding: 10px;
+    margin: 10px 0;
+    text-align: left;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--hover-bg);
+    color: var(--hover-text);
+}
+
+.btn:disabled {
+    cursor: no-drop;
+}
+
+/* NEW: visible focus ring for keyboard users */
+button:focus-visible {
+    outline: 3px solid #4d8dff;
+    outline-offset: 2px;
+}
+
+#next-btn,
+.primary-btn {
+    background: var(--primary);
+    color: var(--primary-text);
+    font-weight: 500;
+    width: 150px;
+    border: 0;
+    padding: 10px;
+    margin: 20px auto 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#next-btn {
+    display: none;
+}
+
+.primary-btn {
+    display: block;
+}
+
+.correct {
+    background: var(--correct-bg);
+    color: var(--text);
+}
+
+.incorrect {
+    background: var(--incorrect-bg);
+    color: var(--text);
+}
+
+/* NEW: explanation box shown after you answer */
+.explanation {
+    font-size: 14px;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 4px solid var(--primary);
+    background: var(--track);
+    border-radius: 4px;
+}
+
+/* NEW: category buttons on the start screen */
+#category-buttons .btn {
+    display: flex;
+    justify-content: space-between;
+}
+
+#category-buttons .btn small {
+    opacity: 0.7;
+    font-weight: 400;
+}
+
+/* NEW: result screen */
+#result-screen h2 {
+    font-size: 20px;
+    color: var(--heading);
+    margin-top: 20px;
+}
+
+.review-title {
+    font-size: 16px;
+    color: var(--heading);
+    margin-top: 24px;
+}
+
+#review-list {
+    list-style: none;
+    margin-top: 10px;
+}
+
+#review-list li {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    border-left: 4px solid var(--border);
+}
+
+#review-list li.right {
+    border-left-color: #2e9e5e;
+}
+
+#review-list li.wrong {
+    border-left-color: #d12b2b;
+}
+
+#review-list .q {
+    font-weight: 600;
+}
+
+#review-list .a {
+    color: var(--muted);
+    margin-top: 2px;
+}
+
+/* NEW: respects people who turn off animations in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .app {
+        margin-top: 8vh;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app {
+        width: 92%;
+        margin-top: 5vh;
+        padding: 20px;
+    }
+
+    .app-header {
+        padding-bottom: 20px;
+    }
+
+    .app h1 {
+        font-size: 22px;
+    }
+
+    .quiz {
+        padding: 16px 0;
+    }
+
+    .quiz h2 {
+        font-size: 17px;
+    }
+
+    .btn {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 360px) {
+    .app {
+        width: 94%;
+        padding: 16px;
+    }
+
+    .app h1 {
+        font-size: 20px;
+    }
+}

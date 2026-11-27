@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+    <!-- NEW: loads the Poppins font your CSS already asked for -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="app">
+    <!-- NEW: header now holds the dark mode toggle -->
+    <div class="app-header">
+        <h1>Quiz</h1>
+        <button id="theme-btn" class="icon-btn" aria-label="Switch between light and dark mode">Dark</button>
+    </div>
+
+    <!-- NEW: START SCREEN - pick a category, see your best scores -->
+    <section id="start-screen">
+        <h2 class="screen-title">Pick a category</h2>
+        <div id="category-buttons"></div>
+        <p id="best-score" class="muted"></p>
+    </section>
+
+    <!-- QUIZ SCREEN (your original structure, plus status bar, timer and explanation) -->
+    <section id="quiz-screen" class="hidden">
+        <!-- NEW: status row + progress bar -->
+        <div class="status">
+            <span id="progress-text">Question 1 of 10</span>
+            <span id="score-text">Score: 0</span>
+            <span id="timer" aria-live="off">15s</span>
+        </div>
+        <div class="progress"><div id="progress-fill"></div></div>
+
+        <div class="quiz">
+            <h2 id="question">Question goes here</h2>
+            <div id="answer-buttons">
+                <button class="btn">Answer 1</button>
+                <button class="btn">Answer 2</button>
+                <button class="btn">Answer 3</button>
+                <button class="btn">Answer 4</button>
+            </div>
+            <!-- NEW: shows why the answer is right -->
+            <p id="explanation" class="explanation hidden"></p>
+            <button id="next-btn"></button>
+        </div>
+    </section>
+
+    <!-- NEW: RESULT SCREEN -->
+    <section id="result-screen" class="hidden">
+        <h2 id="result-title">You scored 0 out of 0</h2>
+        <p id="result-message" class="muted"></p>
+        <p id="result-best" class="muted"></p>
+        <h3 class="review-title">Review your answers</h3>
+        <ul id="review-list"></ul>
+        <button id="restart-btn" class="primary-btn">Play again</button>
+    </section>
+
+ </div>
+ <script src="script.js"></script>
+</body>
+</html>
